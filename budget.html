@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Calculator</title>
+    <link rel="stylesheet" href="budget.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Budget Calculator App</h1>
+
+        <div class="input-section">
+            <label for="totalAmount">Enter Amount that you want to Manage</label>
+            <input type="number" id="totalAmount" placeholder="e.g., 15000">
+        </div>
+
+        <div class="percentage-section">
+            <p>How would you like to divide your money?</p>
+            <div class="percentage-inputs">
+                <div class="input-group">
+                    <label for="rentPercent">Room Rent(%)</label>
+                    <input type="number" id="rentPercent" value="30">
+                </div>
+                <div class="input-group">
+                    <label for="accPercent">Accessories(%)</label>
+                    <input type="number" id="accPercent" value="15">
+                </div>
+                <div class="input-group">
+                    <label for="emgPercent">Emergency(%)</label>
+                    <input type="number" id="emgPercent" value="20">
+                </div>
+                <div class="input-group">
+                    <label for="savPercent">Saving(%)</label>
+                    <input type="number" id="savPercent" value="25">
+                </div>
+                <div class="input-group">
+                    <label for="entPercent">Entertainment(%)</label>
+                    <input type="number" id="entPercent" value="10">
+                </div>
+            </div>
+        </div>
+
+        <button id="evaluateBtn">Evaluate My Money</button>
+
+        <div class="results-section">
+            <div class="result-box" id="rentBox">
+                <p>Room Rent</p>
+                <span id="rentResult">Rs.0.00</span>
+            </div>
+            <div class="result-box" id="accBox">
+                <p>Accessories</p>
+                <span id="accResult">Rs.0.00</span>
+            </div>
+            <div class="result-box" id="emgBox">
+                <p>Emergency</p>
+                <span id="emgResult">Rs.0.00</span>
+            </div>
+            <div class="result-box" id="savBox">
+                <p>Saving</p>
+                <span id="savResult">Rs.0.00</span>
+            </div>
+            <div class="result-box" id="entBox">
+                <p>Entertainment</p>
+                <span id="entResult">Rs.0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wait for the document to be fully loaded
+        $(document).ready(function() {
+            // Attach a click event handler to the button
+            $("#evaluateBtn").click(function() {
+                // Get the values from input fields
+                const totalAmount = parseFloat($('#totalAmount').val());
+                const rentPercent = parseFloat($('#rentPercent').val());
+                const accPercent = parseFloat($('#accPercent').val());
+                const emgPercent = parseFloat($('#emgPercent').val());
+                const savPercent = parseFloat($('#savPercent').val());
+                const entPercent = parseFloat($('#entPercent').val()); // Get new value
+
+                // Check for valid total amount
+                if (isNaN(totalAmount) || totalAmount <= 0) {
+                    alert("Please enter a valid total amount.");
+                    return;
+                }
+
+                // Calculate the sum of percentages (including the new one)
+                const totalPercent = rentPercent + accPercent + emgPercent + savPercent + entPercent;
+
+                // Validate if the total percentage is 100
+                if (totalPercent !== 100) {
+                    alert("The sum of percentages must be exactly 100.");
+                    return;
+                }
+
+                // Calculate the amount for each category
+                const rentAmount = (totalAmount * rentPercent) / 100;
+                const accAmount = (totalAmount * accPercent) / 100;
+                const emgAmount = (totalAmount * emgPercent) / 100;
+                const savAmount = (totalAmount * savPercent) / 100;
+                const entAmount = (totalAmount * entPercent) / 100; // Calculate new amount
+
+                // Update the result boxes with the calculated values
+                $('#rentResult').html(`Rs.${rentAmount.toFixed(2)}`);
+                $('#accResult').html(`Rs.${accAmount.toFixed(2)}`);
+                $('#emgResult').html(`Rs.${emgAmount.toFixed(2)}`);
+                $('#savResult').html(`Rs.${savAmount.toFixed(2)}`);
+                $('#entResult').html(`Rs.${entAmount.toFixed(2)}`); // Update new result box
+            });
+        });
+    </script>
+
+</body>
+</html>
